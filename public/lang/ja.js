@@ -26,6 +26,7 @@ export default {
   'a11y.menu': 'メニュー',
   'a11y.help': '遊び方',
   'a11y.stars': 'スター',
+  'a11y.hub': 'すべてのゲーム',
   'a11y.prevType': '前のヘビ',
   'a11y.nextType': '次のヘビ',
   'a11y.skins': 'スキン',

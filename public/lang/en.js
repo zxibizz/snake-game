@@ -36,6 +36,7 @@ export default {
   'a11y.menu': 'Menu',
   'a11y.help': 'How to play',
   'a11y.stars': 'Stars',
+  'a11y.hub': 'All games',
   'a11y.prevType': 'Previous snake',
   'a11y.nextType': 'Next snake',
   'a11y.skins': 'Skin',

@@ -26,6 +26,7 @@ export default {
   'a11y.menu': 'Menü',
   'a11y.help': 'So wird gespielt',
   'a11y.stars': 'Sterne',
+  'a11y.hub': 'Alle Spiele',
   'a11y.prevType': 'Vorherige Schlange',
   'a11y.nextType': 'Nächste Schlange',
   'a11y.skins': 'Muster',

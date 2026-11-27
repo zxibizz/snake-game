@@ -26,6 +26,7 @@ export default {
   'a11y.menu': 'Menu',
   'a11y.help': 'Jak grać',
   'a11y.stars': 'Gwiazdki',
+  'a11y.hub': 'Wszystkie gry',
   'a11y.prevType': 'Poprzedni wąż',
   'a11y.nextType': 'Następny wąż',
   'a11y.skins': 'Wygląd',

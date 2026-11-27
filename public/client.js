@@ -25,6 +25,7 @@ const JOY_DEF = 44, JOY_MIN = 32, JOY_MAX = 120, DEAD_DEF = 18, DEAD_MIN = 5, DE
 
 // ---------- icons (Material Icons, Apache 2.0) ----------
 const ICONS = {
+  apps: '<path d="M4 8h4V4H4zm6 12h4v-4h-4zm-6 0h4v-4H4zm0-6h4v-4H4zm6 0h4v-4h-4zm6-10v4h4V4zm-6 4h4V4h-4zm6 6h4v-4h-4zm0 6h4v-4h-4z"/>',
   pause: '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>',
   menu: '<path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>',
   play: '<path d="M8 5v14l11-7z"/>',
@@ -2718,6 +2719,8 @@ function openCreate() {
 // ---------- language ----------
 // The device locale picks the language by default; the globe on the home screen lets the player choose another one
 // (remembered on the device). "Device language" goes back to the default. Choosing reloads the page.
+// Opened inside the hub (all the family's games on one address, the game under its own path): a button back to it.
+$('btnHub').hidden = new URL('..', location.href).pathname === new URL('.', location.href).pathname;
 $('btnLang').addEventListener('click', () => {
   const opt = (code, label, on, cls = '') => `<button class="snd-opt${on ? ' on' : ''}${cls}" data-lang="${code}"${code ? ` lang="${code}"` : ''}>${esc(label)}</button>`;
   dialog(t('lang.title'), `<div class="lang-opts">${opt('', `${t('lang.auto')} · ${LANGS[deviceLang]['lang.name']}`, !pinned, ' auto')}` +

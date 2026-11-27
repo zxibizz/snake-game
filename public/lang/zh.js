@@ -26,6 +26,7 @@ export default {
   'a11y.menu': '菜单',
   'a11y.help': '玩法',
   'a11y.stars': '星星',
+  'a11y.hub': '全部游戏',
   'a11y.prevType': '上一条蛇',
   'a11y.nextType': '下一条蛇',
   'a11y.skins': '皮肤',

@@ -11,7 +11,8 @@
 export const ICE = [{ urls: ['stun:stun.cloudflare.com:3478', 'stun:stun.l.google.com:19302'] }];
 const CONNECT_MS = 15000;    // how long we wait for a direct connection
 const CHUNK = 8000;          // big messages are split: not every browser accepts more than 64 KB at once
-const wsUrl = () => `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws`;
+// next to the page, not at the root of the address: inside the hub the game lives under its own path
+const wsUrl = () => { const u = new URL('ws', location.href); u.protocol = location.protocol === 'https:' ? 'wss:' : 'ws:'; return u.href; };
 const asBuf = (u8) => (u8.byteOffset === 0 && u8.byteLength === u8.buffer.byteLength ? u8.buffer : u8.slice().buffer);
 
 function makeLink(pc, r, u) {

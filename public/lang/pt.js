@@ -26,6 +26,7 @@ export default {
   'a11y.menu': 'Menu',
   'a11y.help': 'Como jogar',
   'a11y.stars': 'Estrelas',
+  'a11y.hub': 'Todos os jogos',
   'a11y.prevType': 'Cobra anterior',
   'a11y.nextType': 'Próxima cobra',
   'a11y.skins': 'Visual',

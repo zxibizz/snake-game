@@ -26,6 +26,7 @@ export default {
   'a11y.menu': '메뉴',
   'a11y.help': '게임 방법',
   'a11y.stars': '별',
+  'a11y.hub': '모든 게임',
   'a11y.prevType': '이전 뱀',
   'a11y.nextType': '다음 뱀',
   'a11y.skins': '스킨',

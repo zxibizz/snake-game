@@ -26,6 +26,7 @@ export default {
   'a11y.menu': 'Menu',
   'a11y.help': 'Hoe speel je',
   'a11y.stars': 'Sterren',
+  'a11y.hub': 'Alle spellen',
   'a11y.prevType': 'Vorige slang',
   'a11y.nextType': 'Volgende slang',
   'a11y.skins': 'Uiterlijk',

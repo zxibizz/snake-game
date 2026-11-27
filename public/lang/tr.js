@@ -26,6 +26,7 @@ export default {
   'a11y.menu': 'Menü',
   'a11y.help': 'Nasıl oynanır',
   'a11y.stars': 'Yıldızlar',
+  'a11y.hub': 'Tüm oyunlar',
   'a11y.prevType': 'Önceki yılan',
   'a11y.nextType': 'Sonraki yılan',
   'a11y.skins': 'Görünüm',

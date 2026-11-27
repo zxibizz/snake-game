@@ -26,6 +26,7 @@ export default {
   'a11y.menu': 'Menú',
   'a11y.help': 'Cómo jugar',
   'a11y.stars': 'Estrellas',
+  'a11y.hub': 'Todos los juegos',
   'a11y.prevType': 'Serpiente anterior',
   'a11y.nextType': 'Serpiente siguiente',
   'a11y.skins': 'Aspecto',
