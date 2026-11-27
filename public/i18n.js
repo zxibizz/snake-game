@@ -21,7 +21,8 @@ import zh from './lang/zh.js';
 
 // Portuguese is Brazilian, Chinese is Simplified: other variants of these languages get them too
 export const LANGS = { en, de, es, fr, it, ja, ko, nl, pl, pt, ru, tr, zh };
-const STORE = 'snake-lang';
+// inside the hub (all the games on one address, each under its path) the language is the hub's, one for every game
+const STORE = typeof location !== 'undefined' && new URL('..', location.href).pathname !== new URL('.', location.href).pathname ? 'hub.lang' : 'snake-lang';
 
 export function pickLang(wanted, langs = LANGS) {
   for (const tag of wanted) {

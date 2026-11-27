@@ -25,7 +25,7 @@ const JOY_DEF = 44, JOY_MIN = 32, JOY_MAX = 120, DEAD_DEF = 18, DEAD_MIN = 5, DE
 
 // ---------- icons (Material Icons, Apache 2.0) ----------
 const ICONS = {
-  apps: '<path d="M4 8h4V4H4zm6 12h4v-4h-4zm-6 0h4v-4H4zm0-6h4v-4H4zm6 0h4v-4h-4zm6-10v4h4V4zm-6 4h4V4h-4zm6 6h4v-4h-4zm0 6h4v-4h-4z"/>',
+  back: '<path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"/>',
   pause: '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>',
   menu: '<path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>',
   play: '<path d="M8 5v14l11-7z"/>',
