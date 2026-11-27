@@ -9,6 +9,7 @@ import { Room, runRoom, encodeSelf, FR, FLR, readFood } from './room.js';
 import { host, join, loopback } from './rtc.js';
 import { BACKDROPS, HUE_SPREAD, makeBackdrop, drawBackdrop } from './backdrop.js';
 import { EAT, EAT_SLICES, BOOST, CRASH, MOLT, MUSIC, semi } from './sounds.js';
+import { initNav, toHub, IN_HUB } from './hubnav.js';
 import { t, has, lang, pinned, deviceLang, LANGS, LANG_ORDER, setLang } from './i18n.js';
 
 const BOT_NAMES = t('bots');
@@ -1594,7 +1595,7 @@ function makeNetSnake(m) {
 }
 function setFeast(f) { feast = f ? { x: f.x, y: f.y, until: time + f.life } : null; }
 function showRoomCode() {
-  try { history.replaceState(null, '', `?room=${net.code}`); } catch { /* */ }
+  try { history.replaceState(history.state, '', `?room=${net.code}`); } catch { /* */ }
   $('roomChip').innerHTML = `${icon('group')}${t('room.title', net.code)}${icon('share')}`;
   $('roomBox').hidden = false;
 }
@@ -1891,7 +1892,7 @@ function leaveNet() {
   // a guest — let "leave" go out, the host — close the room for everyone
   if (link) setTimeout(() => link.close(), 100);
   stopHosting();
-  try { history.replaceState(null, '', location.pathname); } catch { /* */ }
+  try { history.replaceState(history.state, '', location.pathname); } catch { /* */ }
   toHome();
 }
 async function shareRoom() {
@@ -2720,7 +2721,19 @@ function openCreate() {
 // The device locale picks the language by default; the globe on the home screen lets the player choose another one
 // (remembered on the device). "Device language" goes back to the default. Choosing reloads the page.
 // Opened inside the hub (all the family's games on one address, the game under its own path): a button back to it.
-$('btnHub').hidden = new URL('..', location.href).pathname === new URL('.', location.href).pathname;
+$('btnHub').hidden = !IN_HUB;
+$('btnHub').addEventListener('click', (e) => { e.preventDefault(); toHub(); });
+// the phone's "back": in the game — the pause (the room menu in a room), on the home screen — out to the hub (hubnav.js)
+initNav({
+  inside: () => ui !== 'home', back: () => openMenu(),
+  // each history entry has its own address: the room's code is in it while in a room and nowhere else afterwards
+  step: () => {
+    const want = mode === 'net' && net.code ? `?room=${net.code}` : '';
+    if ((ui !== 'home' || !want) && location.search !== want && (want || /[?&]room=/.test(location.search))) {
+      try { history.replaceState(history.state, '', location.pathname + want); } catch { /* */ }
+    }
+  },
+});
 $('btnLang').addEventListener('click', () => {
   const opt = (code, label, on, cls = '') => `<button class="snd-opt${on ? ' on' : ''}${cls}" data-lang="${code}"${code ? ` lang="${code}"` : ''}>${esc(label)}</button>`;
   dialog(t('lang.title'), `<div class="lang-opts">${opt('', `${t('lang.auto')} · ${LANGS[deviceLang]['lang.name']}`, !pinned, ' auto')}` +
